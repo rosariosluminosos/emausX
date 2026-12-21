@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rosarios Luminosos · Rosas para Emaús X</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAFBFD',
+            skySoft: '#EBF4FA',
+            skyMantle: '#6EA8D0',
+            skyDeep: '#2C5E8A',
+            night: '#162447',
+            slateNight: '#1E293B',
+            gold: '#D4A351',
+            goldLight: '#F4E5C8',
+            goldDeep: '#B38232',
+            roseEmaus: '#C62828',
+            roseSoft: '#FCECEC',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            warm: '0 10px 30px -10px rgba(22, 36, 71, 0.1)',
+            glowGold: '0 0 14px 3px rgba(212, 163, 81, 0.65)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAFBFD;
+      color: #1E293B;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    /* Fondo suave inspirado en el manto celeste, luz dorada y rosas */
+    .hero-bg {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(110, 168, 208, 0.22), transparent 48%),
+        radial-gradient(circle at 85% 15%, rgba(212, 163, 81, 0.16), transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(198, 40, 40, 0.08), transparent 45%),
+        #FAFBFD;
+    }
+
+    /* Animaciones para las cuentas del rosario */
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(212, 163, 81, 0.7)); }
+      50% { filter: drop-shadow(0 0 10px rgba(212, 163, 81, 0.95)); }
+    }
+
+    @keyframes newlyLit {
+      0% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(198, 40, 40, 0)); }
+      40% { transform: scale(1.45); filter: drop-shadow(0 0 16px rgba(198, 40, 40, 0.9)); }
+      100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(212, 163, 81, 0.85)); }
+    }
+
+    .bead {
+      transition: transform 0.25s ease, fill 0.35s ease, filter 0.35s ease;
+      cursor: pointer;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .bead:hover {
+      transform: scale(1.3);
+    }
+
+    .bead-lit-gold {
+      fill: #D4A351;
+      stroke: #FFFDF8;
+      stroke-width: 1.5;
+      animation: pulseGlow 3.2s ease-in-out infinite;
+    }
+
+    .bead-lit-rose {
+      fill: #C62828;
+      stroke: #FFF0F0;
+      stroke-width: 1.5;
+      filter: drop-shadow(0 0 5px rgba(198, 40, 40, 0.7));
+    }
+
+    .bead-just-lit {
+      animation: newlyLit 1.1s ease-out 1;
+    }
+
+    .bead-unlit {
+      fill: #E3ECF2;
+      stroke: #B8CBDA;
+      stroke-width: 1.2;
+    }
+
+    .bead-unlit:hover {
+      fill: #D4A351;
+      stroke: #B38232;
+    }
+
+    .bead-pater {
+      stroke-width: 2;
+    }
+
+    /* Fondo ornamental de estampita digital */
+    .estampita-card {
+      background:
+        radial-gradient(circle at top center, rgba(110, 168, 208, 0.22), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(212, 163, 81, 0.16), transparent 50%),
+        #FFFFFF;
+    }
+
+    .toast-enter {
+      animation: toastSlide 0.28s ease-out forwards;
+    }
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-skySoft selection:text-night">
+
+  <!-- Navegación superior -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-skyMantle/25">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+      <a href="#inicio" class="flex items-center gap-2.5">
+        <!-- Logo: Cruz de madera con rosa roja -->
+        <img
+          src="image_25766e.jpg"
+          alt="Cruz de Emaús con rosa roja"
+          onerror="this.src='https://placehold.co/80x80/FFFFFF/C62828?text=Emaus'"
+          class="w-10 h-10 object-contain rounded-xl bg-white p-0.5 border border-gold/35 shadow-sm"
+        >
+        <div class="leading-tight">
+          <p class="font-serif font-bold text-night text-sm sm:text-base">Rosarios Luminosos</p>
+          <p class="text-[11px] text-skyDeep font-semibold tracking-wide uppercase">Emaús X · Mensajeros de la Paz</p>
+        </div>
+      </a>
+      <a href="#encender" class="inline-flex items-center gap-1.5 bg-roseEmaus hover:bg-[#a82020] text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-full transition shadow-sm shrink-0">
+        <span>Encender mi Rosa</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO CON LA VIRGEN MARÍA DEL ROSARIO DE SAN NICOLÁS -->
+    <section id="inicio" class="hero-bg relative overflow-hidden pt-8 pb-12 sm:pt-12 sm:pb-16 px-4">
+      <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Texto principal -->
+        <div class="lg:col-span-7 text-center lg:text-left order-2 lg:order-1">
+          <div class="inline-flex items-center gap-2 bg-white/95 border border-skyMantle/40 text-skyDeep text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full shadow-sm mb-5">
+            <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+            <span>Campaña de 3 Meses · 21, 22 y 23 de Mayo de 2027</span>
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-5xl font-bold text-night tracking-tight leading-tight mb-4">
+            Rosarios Luminosos <span class="text-roseEmaus italic font-normal">·</span> Rosas para Emaús X
+          </h1>
+
+          <p class="text-slateNight/85 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-7">
+            Bajo el manto celeste de <strong>María del Rosario de San Nicolás</strong>, cada aporte es una rosa y una luz encendida para que ningún hermano se quede afuera del encuentro.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+            <a href="#encender" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-roseEmaus hover:bg-[#a82020] text-white font-semibold px-7 py-3.5 rounded-full shadow-warm transition transform active:scale-[0.98]">
+              <span>Encender mi Rosa / Cuenta ($5.000)</span>
+            </a>
+            <a href="#rosario" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-skySoft text-night border border-skyMantle/45 font-medium px-6 py-3.5 rounded-full transition">
+              Ver el Rosario iluminado
+            </a>
+          </div>
+
+          <p class="mt-5 text-xs text-slateNight/65">
+            Comunidad Evangelizadora Mensajeros de la Paz · Campaña Federal
+          </p>
+        </div>
+
+        <!-- Imagen de la Virgen María del Rosario de San Nicolás -->
+        <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
+          <div class="relative">
+            <div class="absolute -inset-2 rounded-[2.2rem] bg-gradient-to-tr from-skyMantle/45 via-gold/35 to-roseEmaus/20 blur-md"></div>
+            <div class="relative bg-white p-2 rounded-[2rem] shadow-warm border border-gold/40 max-w-[280px] sm:max-w-[320px]">
+              <img
+                src="image_2576c8.jpg"
+                alt="Virgen María del Rosario de San Nicolás"
+                onerror="this.src='https://placehold.co/320x420/EBF4FA/2C5E8A?text=Maria+del+Rosario'"
+                class="w-full h-auto rounded-[1.5rem] object-cover aspect-[3/4]"
+              >
+              <div class="mt-2.5 text-center pb-1">
+                <p class="font-serif text-sm font-semibold text-night">Nuestra Señora del Rosario</p>
+                <p class="text-[11px] text-skyDeep font-medium">Patrona de Emaús X · San Nicolás</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TABLERO DE PROGRESO (3 MESES / FEDERAL) -->
+    <section id="progreso" class="px-4 py-8 sm:py-10 max-w-5xl mx-auto">
+      <div class="bg-white rounded-3xl shadow-warm border border-skyMantle/25 p-5 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-skyDeep mb-1">Campaña Federal · 3 Meses</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-night">Progreso hacia la meta</h2>
+            <p class="text-sm text-slateNight/70 mt-1">Meta de referencia: $16.000.000 (casa de retiro y comida para 80 personas)</p>
+          </div>
+          <div class="text-left sm:text-right">
+            <p class="text-xs text-slateNight/60 uppercase tracking-wide">Recaudado confirmado</p>
+            <p id="statTotalAmount" class="font-serif text-2xl sm:text-3xl font-bold text-night">$ 0</p>
+          </div>
+        </div>
+
+        <!-- Barra de progreso -->
+        <div class="relative w-full h-4 bg-skySoft rounded-full overflow-hidden border border-skyMantle/30 mb-3">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-skyMantle via-gold to-roseEmaus rounded-full transition-all duration-700 ease-out" style="width: 2%;"></div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
+          <div class="bg-skySoft/60 rounded-2xl p-3.5 border border-skyMantle/20">
+            <p class="text-[11px] uppercase tracking-wide text-slateNight/65">Rosas encendidas</p>
+            <p id="statRosesCount" class="text-xl sm:text-2xl font-bold text-roseEmaus mt-0.5">0</p>
+          </div>
+          <div class="bg-skySoft/60 rounded-2xl p-3.5 border border-skyMantle/20">
+            <p class="text-[11px] uppercase tracking-wide text-slateNight/65">Avance total</p>
+            <p id="statPercent" class="text-xl sm:text-2xl font-bold text-skyDeep mt-0.5">0,0%</p>
+          </div>
+          <div class="bg-skySoft/60 rounded-2xl p-3.5 border border-skyMantle/20">
+            <p class="text-[11px] uppercase tracking-wide text-slateNight/65">Meta referencia</p>
+            <p class="text-xl sm:text-2xl font-bold text-night mt-0.5">$16.000.000</p>
+          </div>
+          <div class="bg-goldLight/40 rounded-2xl p-3.5 border border-gold/30">
+            <p class="text-[11px] uppercase tracking-wide text-slateNight/65">Valor por rosa</p>
+            <p class="text-xl sm:text-2xl font-bold text-goldDeep mt-0.5">$5.000</p>
+          </div>
+        </div>
+
+        <!-- Localidades -->
+        <div class="mt-6 pt-5 border-t border-skyMantle/20">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-semibold text-night uppercase tracking-wider">Rosas por localidad federal</h3>
+            <span class="text-xs text-slateNight/60">Aportes confirmados</span>
+          </div>
+          <div id="cityBadges" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EL ROSARIO LUMINOSO INTERACTIVO -->
+    <section id="rosario" class="px-4 py-8 sm:py-12 max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-6">
+        <p class="text-xs font-semibold uppercase tracking-widest text-roseEmaus mb-1">50 Cuentas · 5 Misterios</p>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-night">El Rosario Luminoso de Emaús X</h2>
+        <p class="text-sm sm:text-base text-slateNight/75 mt-2">
+          Tocá una cuenta iluminada para leer el nombre y la intención de oración de ese hermano.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <!-- Contenedor SVG del Rosario -->
+        <div class="lg:col-span-7 bg-white rounded-3xl shadow-warm border border-skyMantle/25 p-4 sm:p-6 flex flex-col items-center">
+          <svg id="rosarySvg" viewBox="0 0 400 460" class="w-full max-w-[380px] h-auto select-none" role="img" aria-label="Rosario Luminoso interactivo de 50 cuentas">
+            <!-- Hilo dorado -->
+            <ellipse cx="200" cy="175" rx="135" ry="125" fill="none" stroke="#D4A351" stroke-width="1.8" opacity="0.7"/>
+            <line x1="200" y1="300" x2="200" y2="390" stroke="#D4A351" stroke-width="2" opacity="0.8"/>
+            <!-- Medalla central -->
+            <circle cx="200" cy="300" r="11" fill="#6EA8D0" stroke="#FFFDF8" stroke-width="2"/>
+            <text x="200" y="304" text-anchor="middle" font-family="Playfair Display, serif" font-size="10" font-weight="700" fill="#FFFFFF">M</text>
+            <!-- 3 cuentas del pie -->
+            <circle cx="200" cy="330" r="5" fill="#D4A351" opacity="0.95"/>
+            <circle cx="200" cy="348" r="5.5" fill="#C62828" opacity="0.95"/>
+            <circle cx="200" cy="366" r="5" fill="#D4A351" opacity="0.95"/>
+            <!-- Cruz -->
+            <g transform="translate(200, 412)">
+              <rect x="-4.5" y="-22" width="9" height="44" rx="2" fill="#8B5A2B"/>
+              <rect x="-17" y="-10" width="34" height="9" rx="2" fill="#8B5A2B"/>
+              <circle cx="0" cy="-5.5" r="5" fill="#C62828" stroke="#FFFFFF" stroke-width="1.2"/>
+              <circle cx="0" cy="-5.5" r="1.6" fill="#FFFFFF"/>
+            </g>
+            <!-- Texto interior -->
+            <text x="200" y="160" text-anchor="middle" font-family="Playfair Display, serif" font-size="19" font-weight="700" fill="#162447">Emaús X</text>
+            <text id="svgLitCounter" x="200" y="182" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="#2C5E8A">0 / 50 cuentas encendidas</text>
+            <text x="200" y="200" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="#1E293B" opacity="0.65">Tocá una cuenta para leer su intención</text>
+            <g id="beadsLayer"></g>
+          </svg>
+
+          <!-- Leyenda -->
+          <div class="flex flex-wrap items-center justify-center gap-4 mt-2 text-xs text-slateNight/70">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-gold shadow-glowGold inline-block"></span> Cuenta encendida
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-roseEmaus inline-block"></span> Misterio / Rosa roja
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-[#E3ECF2] border border-[#B8CBDA] inline-block"></span> Por encender
+            </span>
+          </div>
+        </div>
+
+        <!-- Tarjeta de intención seleccionada -->
+        <div class="lg:col-span-5 space-y-4">
+          <div id="beadDetailCard" class="bg-white rounded-3xl shadow-warm border border-gold/35 p-6 transition-all">
+            <div class="flex items-center justify-between mb-3">
+              <span id="detailBadge" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-skySoft text-skyDeep">
+                Cuenta #1 · Encendida
+              </span>
+              <span id="detailCity" class="text-xs font-semibold text-roseEmaus">CABA</span>
+            </div>
+            <h3 id="detailName" class="font-serif text-xl font-bold text-night mb-2">Cargando...</h3>
+            <p class="text-xs uppercase tracking-wider text-slateNight/50 mb-1">Intención de oración</p>
+            <p id="detailIntention" class="text-sm sm:text-base text-slateNight/85 italic leading-relaxed bg-cream rounded-2xl p-4 border border-skyMantle/25">
+              “Tocá cualquier cuenta del Rosario para ver su intención.”
+            </p>
+          </div>
+
+          <div class="bg-skySoft/70 rounded-2xl p-4 border border-skyMantle/25 text-sm text-slateNight/85 leading-relaxed">
+            <p class="font-serif font-semibold text-night mb-1">¿Por qué un Rosario Luminoso?</p>
+            <p class="text-xs sm:text-sm">
+              Antes de las apariciones de María del Rosario de San Nicolás, los rosarios colgados en las paredes se iluminaban en la oscuridad. Hoy, cada rosa encendida es nuestra oración hecha gesto concreto.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FORMULARIO "ENCENDÉ TUS ROSAS" -->
+    <section id="encender" class="px-4 py-10 sm:py-14 max-w-3xl mx-auto">
+      <div class="bg-white rounded-3xl shadow-warm border border-skyMantle/30 overflow-hidden">
+        <div class="bg-gradient-to-r from-night to-skyDeep text-white px-6 py-6 sm:px-8 flex items-center justify-between gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-goldLight font-semibold mb-1">Aporte Solidario · $5.000 por rosa</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold">Encendé tus Rosas</h2>
+            <p class="text-sm text-white/85 mt-1">Elegí cuántas rosas querés ofrecer, transferí al alias y mandanos el comprobante por WhatsApp.</p>
+          </div>
+          <img
+            src="image_25766e.jpg"
+            alt="Cruz con rosa de Emaús"
+            onerror="this.style.display='none'"
+            class="hidden sm:block w-14 h-14 object-contain bg-white rounded-2xl p-1 shadow-sm shrink-0"
+          >
+        </div>
+
+        <form id="roseForm" class="p-6 sm:p-8 space-y-6">
+          <!-- 1. Selección rápida -->
+          <div>
+            <label class="block text-sm font-semibold text-night mb-3">1. Elegí la cantidad de rosas / cuentas ($5.000 c/u)</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
+              <button type="button" data-qty="1" class="quick-qty rounded-2xl border border-skyMantle/35 bg-cream hover:border-gold p-3 text-left transition">
+                <span class="block text-sm font-bold text-night">1 Rosa</span>
+                <span class="block text-xs text-slateNight/70 mt-0.5">$ 5.000</span>
+              </button>
+
+              <button type="button" data-qty="4" class="quick-qty relative rounded-2xl border-2 border-roseEmaus bg-roseSoft/50 p-3 text-left transition shadow-sm">
+                <span class="absolute -top-2.5 right-2 bg-roseEmaus text-white text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">Bono</span>
+                <span class="block text-sm font-bold text-night">4 Rosas</span>
+                <span class="block text-xs text-roseEmaus font-semibold mt-0.5">$ 20.000</span>
+              </button>
+
+              <button type="button" data-qty="5" class="quick-qty rounded-2xl border border-skyMantle/35 bg-cream hover:border-gold p-3 text-left transition">
+                <span class="block text-sm font-bold text-night">1 Misterio</span>
+                <span class="block text-xs text-slateNight/70 mt-0.5">$ 25.000</span>
+              </button>
+
+              <button type="button" data-qty="10" class="quick-qty rounded-2xl border border-skyMantle/35 bg-cream hover:border-gold p-3 text-left transition">
+                <span class="block text-sm font-bold text-night">1 Rosario</span>
+                <span class="block text-xs text-slateNight/70 mt-0.5">$ 50.000</span>
+              </button>
+            </div>
+
+            <!-- Selector manual -->
+            <div class="flex flex-wrap items-center justify-between gap-4 bg-skySoft/60 rounded-2xl p-4 border border-skyMantle/25">
+              <div class="flex items-center gap-3">
+                <span class="text-xs font-semibold uppercase tracking-wide text-slateNight/75">Cantidad:</span>
+                <div class="inline-flex items-center bg-white rounded-full border border-skyMantle/40 shadow-sm">
+                  <button type="button" id="btnMinus" class="w-9 h-9 flex items-center justify-center text-night font-bold hover:bg-skySoft rounded-l-full transition" aria-label="Restar una rosa">−</button>
+                  <input id="qtyInput" type="number" min="1" max="50" value="4" class="w-12 text-center font-bold text-night bg-transparent focus:outline-none" aria-label="Cantidad de rosas">
+                  <button type="button" id="btnPlus" class="w-9 h-9 flex items-center justify-center text-night font-bold hover:bg-skySoft rounded-r-full transition" aria-label="Sumar una rosa">+</button>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="text-[11px] uppercase tracking-wide text-slateNight/60">Total a transferir</p>
+                <p id="totalDisplay" class="font-serif text-2xl font-bold text-night">$ 20.000</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Datos e intención -->
+          <div class="space-y-4">
+            <label class="block text-sm font-semibold text-night">2. Tus datos e intención de oración</label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="donorName" class="block text-xs font-medium text-slateNight/80 mb-1">Tu nombre</label>
+                <input id="donorName" type="text" placeholder="Ej: Juan Pérez" class="w-full rounded-xl border border-skyMantle/40 bg-cream px-4 py-2.5 text-sm text-night placeholder:text-slateNight/40 focus:outline-none focus:ring-2 focus:ring-skyMantle/50">
+                <label class="inline-flex items-center gap-2 mt-2 cursor-pointer">
+                  <input id="anonCheck" type="checkbox" class="rounded border-skyMantle text-roseEmaus focus:ring-roseEmaus">
+                  <span class="text-xs text-slateNight/75">Prefiero figurar como Anónimo</span>
+                </label>
+              </div>
+
+              <div>
+                <label for="donorCity" class="block text-xs font-medium text-slateNight/80 mb-1">Localidad</label>
+                <select id="donorCity" class="w-full rounded-xl border border-skyMantle/40 bg-cream px-4 py-2.5 text-sm text-night focus:outline-none focus:ring-2 focus:ring-skyMantle/50">
+                  <option value="CABA">CABA</option>
+                  <option value="Magdalena">Magdalena</option>
+                  <option value="Chacabuco">Chacabuco</option>
+                  <option value="San Nicolás">San Nicolás</option>
+                  <option value="Zárate">Zárate</option>
+                  <option value="Gral. Villegas">Gral. Villegas</option>
+                  <option value="Otra">Otra</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="donorIntention" class="block text-xs font-medium text-slateNight/80 mb-1">Intención de oración <span class="text-slateNight/45 font-normal">(opcional)</span></label>
+              <textarea id="donorIntention" rows="2" placeholder="Ej: Por la salud de mi familia y los futuros caminantes" class="w-full rounded-xl border border-skyMantle/40 bg-cream px-4 py-2.5 text-sm text-night placeholder:text-slateNight/40 focus:outline-none focus:ring-2 focus:ring-skyMantle/50"></textarea>
+            </div>
+          </div>
+
+          <!-- 3. Alias (SOLO el alias) -->
+          <div class="bg-goldLight/35 rounded-2xl p-4 sm:p-5 border border-gold/45">
+            <p class="text-xs font-semibold uppercase tracking-wider text-night mb-2">3. Transferí al alias</p>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-xl px-4 py-3 border border-gold/35">
+              <p id="aliasText" class="font-mono font-bold text-night text-lg tracking-wide">emaus.x.mp</p>
+              <button type="button" id="btnCopyAlias" class="inline-flex items-center justify-center gap-1.5 bg-goldLight hover:bg-gold/50 text-night font-semibold text-xs sm:text-sm px-4 py-2 rounded-full transition">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span id="copyAliasLabel">Copiar Alias</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4. Botones de acción -->
+          <div class="flex flex-col gap-3 pt-1">
+            <a id="waLink" href="https://wa.me/5491165971488" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-[#1FA855] hover:bg-[#198f47] text-white font-bold py-3.5 px-6 rounded-full shadow-md transition transform active:scale-[0.98]">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.07c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .38 0 .55.01.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.28 2.3 1.42.29.14.46.12.62-.07.17-.2.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.37z"/>
+              </svg>
+              <span>Enviar comprobante por WhatsApp (11 6597-1488)</span>
+            </a>
+
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-roseEmaus hover:bg-[#a82020] text-white font-semibold py-3.5 px-6 rounded-full shadow-sm transition">
+              <span>Ver mi Estampita Digital personalizada</span>
+            </button>
+          </div>
+          <p class="text-[11px] text-center text-slateNight/60">
+            Una vez recibida y confirmada tu transferencia por WhatsApp, tu rosa y tu intención quedan iluminadas en el Rosario para toda la comunidad.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="border-t border-skyMantle/25 bg-skySoft/40 py-8 px-4 text-center">
+    <p class="font-serif text-base font-semibold text-night">Emaús X · Comunidad Evangelizadora Mensajeros de la Paz</p>
+    <p class="text-xs text-slateNight/70 mt-1">Retiro 21, 22 y 23 de mayo de 2027 · Bajo el manto de María del Rosario de San Nicolás</p>
+  </footer>
+
+  <!-- 5. MODAL DE ESTAMPITA DIGITAL PERSONALIZADA -->
+  <div id="estampitaModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-night/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="relative w-full max-w-md estampita-card rounded-3xl shadow-2xl border-2 border-gold/70 p-6 sm:p-7 text-center max-h-[95vh] overflow-y-auto">
+      <button type="button" id="closeModalBtn" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white hover:bg-skySoft text-night flex items-center justify-center shadow-sm transition" aria-label="Cerrar estampita">
+        ✕
+      </button>
+
+      <!-- Cabecera visual con Virgen y Cruz con Rosa -->
+      <div class="flex items-center justify-center gap-3 mb-3">
+        <img
+          src="image_2576c8.jpg"
+          alt="Virgen María del Rosario de San Nicolás"
+          onerror="this.src='https://placehold.co/120x150/EBF4FA/2C5E8A?text=Maria'"
+          class="w-20 h-24 object-cover rounded-2xl border-2 border-gold/50 shadow-sm"
+        >
+        <img
+          src="image_25766e.jpg"
+          alt="Cruz de Emaús con rosa roja"
+          onerror="this.src='https://placehold.co/100x120/FFFFFF/C62828?text=Emaus'"
+          class="w-20 h-24 object-contain bg-white rounded-2xl p-1 border-2 border-roseEmaus/30 shadow-sm"
+        >
+      </div>
+
+      <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-skyDeep mb-1">Estampita Digital · Emaús X</p>
+      <h3 id="modalTitle" class="font-serif text-2xl font-bold text-night mb-0.5">¡Gracias por encender tu luz!</h3>
+      <p id="modalDonorLine" class="text-sm font-semibold text-roseEmaus mb-3">Juan Pérez · CABA</p>
+
+      <div class="bg-skySoft/60 rounded-2xl p-4 border border-skyMantle/30 mb-3">
+        <p id="modalRosesLine" class="text-xs font-bold uppercase tracking-wide text-skyDeep mb-1">4 Rosas encendidas ($ 20.000)</p>
+        <p id="modalIntentionText" class="text-sm italic text-night leading-relaxed">
+          “Por la salud de mi familia y los futuros caminantes.”
+        </p>
+      </div>
+
+      <p class="font-serif italic text-sm text-night/90 mb-4">
+        “Cada Avemaría es una rosa que le entregamos a nuestra Madre — Emaús X”
+      </p>
+
+      <p class="text-[11px] text-slateNight/60 mb-3">
+        Podés sacarle captura de pantalla a esta estampita para compartirla en tu estado de WhatsApp.
+      </p>
+
+      <div class="flex flex-col gap-2">
+        <button type="button" id="btnCopyStatus" class="w-full inline-flex items-center justify-center gap-2 bg-night hover:bg-skyDeep text-white text-sm font-semibold py-2.5 px-4 rounded-full transition">
+          <span id="copyStatusLabel">Copiar texto para Estado de WhatsApp</span>
+        </button>
+        <button type="button" id="btnCloseFooter" class="w-full bg-white hover:bg-skySoft text-night border border-skyMantle/40 text-sm font-medium py-2 px-4 rounded-full transition">
+          Cerrar y volver al Rosario
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-night text-white text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full shadow-lg border border-gold/50"></div>
+
+  <script>
+    // =========================================================================
+    //  OPCIÓN A: LISTA MANUAL DE APORTES CONFIRMADOS (EDITAR AQUÍ)
+    // -------------------------------------------------------------------------
+    //  Cuando el tesorero confirme una transferencia por WhatsApp:
+    //  1. Copiá una línea de ejemplo.
+    //  2. Cambiá nombre, localidad, rosas (cantidad a $5.000 c/u) e intencion.
+    //  3. Guardá el archivo y volvé a subirlo a Netlify / GitHub Pages.
+    // =========================================================================
+    const aportesConfirmados = [
+      // Ejemplos iniciales (podés editarlos o borrarlos cuando cargues los reales):
+      { nombre: 'Patricio M.', localidad: 'San Nicolás', rosas: 4, intencion: 'Por todo el equipo de servidores y por el sí generoso de cada caminante.' },
+      { nombre: 'María Laura G.', localidad: 'CABA', rosas: 2, intencion: 'Por la salud de mi familia y para que muchos hermanos se animen a decirle sí a Jesús.' },
+      { nombre: 'Silvia R.', localidad: 'Magdalena', rosas: 4, intencion: 'En acción de gracias a María del Rosario por sostener nuestro hogar.' },
+      { nombre: 'Anónimo', localidad: 'Chacabuco', rosas: 1, intencion: 'Por el trabajo y la paz en las familias.' },
+      { nombre: 'Verónica T.', localidad: 'Zárate', rosas: 2, intencion: 'Por los jóvenes que necesitan reencontrarse con Cristo.' },
+      { nombre: 'Diego S.', localidad: 'Gral. Villegas', rosas: 5, intencion: 'Ofrezco estas rosas por mis viejos y por Emaús X.' },
+    ];
+    // ===================== FIN DE LA LISTA MANUAL ============================
+
+    (function () {
+      const PRICE_PER_ROSE = 5000;
+      const GOAL_AMOUNT = 16000000;
+      const ALIAS_REAL = 'emaus.x.mp';
+      const WHATSAPP_NUMBER = '5491165971488';
+
+      // Calculamos totales y expandimos cuentas a partir de aportesConfirmados
+      let totalRoses = 0;
+      const cityCounts = {};
+      const beadData = [];
+
+      aportesConfirmados.forEach((aporte) => {
+        const cant = Math.max(1, parseInt(aporte.rosas, 10) || 1);
+        totalRoses += cant;
+        const loc = aporte.localidad || 'Otra';
+        cityCounts[loc] = (cityCounts[loc] || 0) + cant;
+
+        for (let i = 0; i < cant && beadData.length < 50; i++) {
+          beadData.push({
+            name: aporte.nombre || 'Anónimo',
+            city: loc,
+            intention: aporte.intencion || 'Ofrecida en silencio por Emaús X.'
+          });
+        }
+      });
+
+      let totalAmount = totalRoses * PRICE_PER_ROSE;
+      let lastStatusText = '';
+      let toastTimer = null;
+
+      function formatARS(value) {
+        return '$ ' + value.toLocaleString('es-AR');
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('toast-enter');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 2600);
+      }
+
+      function copyText(text, onSuccess) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopy(text, onSuccess));
+        } else {
+          fallbackCopy(text, onSuccess);
+        }
+      }
+
+      function fallbackCopy(text, onSuccess) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          onSuccess();
+        } catch (err) {
+          showToast('No se pudo copiar automáticamente.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function renderProgress() {
+        const pct = Math.min(100, (totalAmount / GOAL_AMOUNT) * 100);
+        document.getElementById('statTotalAmount').textContent = formatARS(totalAmount);
+        document.getElementById('statRosesCount').textContent = totalRoses.toLocaleString('es-AR');
+        document.getElementById('statPercent').textContent = pct.toFixed(1).replace('.', ',') + '%';
+        document.getElementById('progressBar').style.width = Math.max(pct, totalAmount > 0 ? 2 : 0) + '%';
+
+        const badgesEl = document.getElementById('cityBadges');
+        badgesEl.innerHTML = '';
+        Object.entries(cityCounts)
+          .sort((a, b) => b[1] - a[1])
+          .forEach(([city, count]) => {
+            const badge = document.createElement('span');
+            badge.className = 'inline-flex items-center gap-1.5 bg-cream border border-skyMantle/30 text-night text-xs font-medium px-3 py-1.5 rounded-full';
+            badge.innerHTML = `<span>${city}</span><strong class="text-roseEmaus">${count}</strong>`;
+            badgesEl.appendChild(badge);
+          });
+      }
+
+      function showBeadDetail(index, info, isLit) {
+        const badge = document.getElementById('detailBadge');
+        if (isLit) {
+          badge.textContent = `Cuenta #${index + 1} · Encendida`;
+          badge.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-goldLight/80 text-night';
+          document.getElementById('detailCity').textContent = info.city;
+          document.getElementById('detailName').textContent = info.name;
+          document.getElementById('detailIntention').textContent = `“${info.intention}”`;
+        } else {
+          badge.textContent = `Cuenta #${index + 1} · Disponible`;
+          badge.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-skySoft text-skyDeep';
+          document.getElementById('detailCity').textContent = '¡Sumate!';
+          document.getElementById('detailName').textContent = 'Esperando tu luz';
+          document.getElementById('detailIntention').textContent = 'Completá el formulario de abajo para encender esta cuenta con tu nombre y tu intención.';
+        }
+      }
+
+      function renderRosary(highlightFromIndex = null) {
+        const layer = document.getElementById('beadsLayer');
+        layer.innerHTML = '';
+
+        const totalBeads = 50;
+        const cx = 200;
+        const cy = 175;
+        const rx = 135;
+        const ry = 125;
+
+        for (let i = 0; i < totalBeads; i++) {
+          const angle = Math.PI / 2 + (i + 0.5) * ((2 * Math.PI) / totalBeads);
+          const x = cx + rx * Math.cos(angle);
+          const y = cy + ry * Math.sin(angle);
+
+          const isPater = (i % 10 === 0);
+          const info = beadData[i];
+          const isLit = Boolean(info);
+
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('cx', x.toFixed(2));
+          circle.setAttribute('cy', y.toFixed(2));
+          circle.setAttribute('r', isPater ? '9' : '6.8');
+
+          let classes = 'bead ';
+          if (isPater) classes += 'bead-pater ';
+          if (isLit) {
+            classes += isPater ? 'bead-lit-rose ' : 'bead-lit-gold ';
+            if (highlightFromIndex !== null && i >= highlightFromIndex) {
+              classes += 'bead-just-lit ';
+            }
+          } else {
+            classes += 'bead-unlit ';
+          }
+          circle.setAttribute('class', classes.trim());
+          circle.addEventListener('click', () => showBeadDetail(i, info, isLit));
+          circle.addEventListener('mouseenter', () => showBeadDetail(i, info, isLit));
+          layer.appendChild(circle);
+        }
+
+        const litVisible = Math.min(beadData.length, totalBeads);
+        document.getElementById('svgLitCounter').textContent = `${litVisible} / 50 cuentas encendidas`;
+
+        if (litVisible > 0) {
+          showBeadDetail(0, beadData[0], true);
+        }
+      }
+
+      // Formulario y WhatsApp
+      const qtyInput = document.getElementById('qtyInput');
+      const donorName = document.getElementById('donorName');
+      const anonCheck = document.getElementById('anonCheck');
+      const donorCity = document.getElementById('donorCity');
+      const donorIntention = document.getElementById('donorIntention');
+      const totalDisplay = document.getElementById('totalDisplay');
+      const waLink = document.getElementById('waLink');
+
+      function getCurrentQty() {
+        let q = parseInt(qtyInput.value, 10);
+        if (isNaN(q) || q < 1) q = 1;
+        if (q > 50) q = 50;
+        return q;
+      }
+
+      function updateFormCalculations() {
+        const qty = getCurrentQty();
+        qtyInput.value = qty;
+        const amount = qty * PRICE_PER_ROSE;
+        totalDisplay.textContent = formatARS(amount);
+
+        document.querySelectorAll('.quick-qty').forEach(btn => {
+          const btnQty = parseInt(btn.dataset.qty, 10);
+          if (btnQty === qty) {
+            btn.className = 'quick-qty relative rounded-2xl border-2 border-roseEmaus bg-roseSoft/50 p-3 text-left transition shadow-sm';
+          } else {
+            btn.className = 'quick-qty relative rounded-2xl border border-skyMantle/35 bg-cream hover:border-gold p-3 text-left transition';
+          }
+        });
+
+        const displayName = anonCheck.checked ? 'Anónimo' : (donorName.value.trim() || 'Hermano/a');
+        const city = donorCity.value;
+        const intention = donorIntention.value.trim() || 'Por todos los caminantes y servidores de Emaús X';
+        const roseWord = qty === 1 ? 'rosa/cuenta' : 'rosas/cuentas';
+
+        const waMessage =
+          `¡Hola! Te envío el comprobante de mi aporte para *Rosarios Luminosos · Emaús X* 🌹✨\n\n` +
+          `• *Nombre:* ${displayName}\n` +
+          `• *Cantidad:* ${qty} ${roseWord}\n` +
+          `• *Monto total:* ${formatARS(amount)}\n` +
+          `• *Localidad:* ${city}\n` +
+          `• *Intención:* "${intention}"\n\n` +
+          `Alias transferido: ${ALIAS_REAL}\n` +
+          `¡Jesucristo ha resucitado!`;
+
+        waLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+      }
+
+      document.querySelectorAll('.quick-qty').forEach(btn => {
+        btn.addEventListener('click', () => {
+          qtyInput.value = btn.dataset.qty;
+          updateFormCalculations();
+        });
+      });
+
+      document.getElementById('btnMinus').addEventListener('click', () => {
+        qtyInput.value = Math.max(1, getCurrentQty() - 1);
+        updateFormCalculations();
+      });
+
+      document.getElementById('btnPlus').addEventListener('click', () => {
+        qtyInput.value = Math.min(50, getCurrentQty() + 1);
+        updateFormCalculations();
+      });
+
+      [qtyInput, donorName, anonCheck, donorCity, donorIntention].forEach(el => {
+        el.addEventListener('input', () => {
+          if (anonCheck.checked) {
+            donorName.disabled = true;
+            donorName.classList.add('opacity-50');
+          } else {
+            donorName.disabled = false;
+            donorName.classList.remove('opacity-50');
+          }
+          updateFormCalculations();
+        });
+      });
+
+      // Copiar alias
+      document.getElementById('btnCopyAlias').addEventListener('click', () => {
+        copyText(ALIAS_REAL, () => {
+          const label = document.getElementById('copyAliasLabel');
+          label.textContent = 'Alias copiado';
+          showToast('Alias copiado: ' + ALIAS_REAL);
+          setTimeout(() => { label.textContent = 'Copiar Alias'; }, 2400);
+        });
+      });
+
+      // Modal Estampita Digital
+      const modal = document.getElementById('estampitaModal');
+
+      document.getElementById('roseForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const qty = getCurrentQty();
+        const amount = qty * PRICE_PER_ROSE;
+        const displayName = anonCheck.checked ? 'Anónimo' : (donorName.value.trim() || 'Hermano/a de Emaús');
+        const city = donorCity.value;
+        const intention = donorIntention.value.trim() || 'Por la salud de mi familia y los futuros caminantes de Emaús X.';
+        const roseWord = qty === 1 ? 'rosa encendida' : 'rosas encendidas';
+
+        document.getElementById('modalDonorLine').textContent = `${displayName} · ${city}`;
+        document.getElementById('modalRosesLine').textContent = `${qty} ${roseWord} (${formatARS(amount)})`;
+        document.getElementById('modalIntentionText').textContent = `“${intention}”`;
+
+        lastStatusText =
+          `Ya encendí ${qty} ${qty === 1 ? 'rosa' : 'rosas'} en el Rosario Luminoso de *Emaús X* 🌹✨\n` +
+          `Bajo el manto de María del Rosario de San Nicolás.\n` +
+          `"Cada Avemaría es una rosa que le entregamos a nuestra Madre."`;
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      document.getElementById('btnCloseFooter').addEventListener('click', () => {
+        closeModal();
+        document.getElementById('rosario').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      document.getElementById('btnCopyStatus').addEventListener('click', () => {
+        copyText(lastStatusText, () => {
+          const label = document.getElementById('copyStatusLabel');
+          label.textContent = '¡Texto copiado!';
+          showToast('Texto copiado para tu estado de WhatsApp');
+          setTimeout(() => { label.textContent = 'Copiar texto para Estado de WhatsApp'; }, 2400);
+        });
+      });
+
+      // Inicialización
+      renderProgress();
+      renderRosary();
+      updateFormCalculations();
+    })();
+  </script>
+</body>
+</html>
