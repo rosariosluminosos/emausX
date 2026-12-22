@@ -343,14 +343,14 @@
             </div>
           </div>
 
-          <!-- 2. Datos e intención -->
+          <!-- 2. Datos e intención (obligatorios) -->
           <div class="space-y-4">
             <label class="block text-sm font-semibold text-night">2. Tus datos e intención de oración</label>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="donorName" class="block text-xs font-medium text-slateNight/80 mb-1">Tu nombre</label>
-                <input id="donorName" type="text" placeholder="Ej: Juan Pérez" class="w-full rounded-xl border border-skyMantle/40 bg-cream px-4 py-2.5 text-sm text-night placeholder:text-slateNight/40 focus:outline-none focus:ring-2 focus:ring-skyMantle/50">
+                <label for="donorName" class="block text-xs font-medium text-slateNight/80 mb-1">Tu nombre <span class="text-roseEmaus">*</span></label>
+                <input id="donorName" type="text" required placeholder="Ej: Juan Pérez" class="w-full rounded-xl border border-skyMantle/40 bg-cream px-4 py-2.5 text-sm text-night placeholder:text-slateNight/40 focus:outline-none focus:ring-2 focus:ring-skyMantle/50">
                 <label class="inline-flex items-center gap-2 mt-2 cursor-pointer">
                   <input id="anonCheck" type="checkbox" class="rounded border-skyMantle text-roseEmaus focus:ring-roseEmaus">
                   <span class="text-xs text-slateNight/75">Prefiero figurar como Anónimo</span>
@@ -358,14 +358,14 @@
               </div>
 
               <div>
-                <label for="donorPhone" class="block text-xs font-medium text-slateNight/80 mb-1">Tu número de celular <span class="text-slateNight/45 font-normal"></span></label>
-                <input id="donorPhone" type="tel" placeholder="Ej: 11 1234-5678" class="w-full rounded-xl border border-skyMantle/40 bg-cream px-4 py-2.5 text-sm text-night placeholder:text-slateNight/40 focus:outline-none focus:ring-2 focus:ring-skyMantle/50">
+                <label for="donorPhone" class="block text-xs font-medium text-slateNight/80 mb-1">Tu número de celular <span class="text-roseEmaus">*</span> <span class="text-slateNight/45 font-normal">(privado)</span></label>
+                <input id="donorPhone" type="tel" required placeholder="Ej: 11 1234-5678" class="w-full rounded-xl border border-skyMantle/40 bg-cream px-4 py-2.5 text-sm text-night placeholder:text-slateNight/40 focus:outline-none focus:ring-2 focus:ring-skyMantle/50">
               </div>           
             </div>
 
             <div>
-              <label for="donorIntention" class="block text-xs font-medium text-slateNight/80 mb-1">Intención de oración <span class="text-slateNight/45 font-normal">(opcional)</span></label>
-              <textarea id="donorIntention" rows="2" placeholder="Ej: Por la salud de mi familia y los futuros caminantes" class="w-full rounded-xl border border-skyMantle/40 bg-cream px-4 py-2.5 text-sm text-night placeholder:text-slateNight/40 focus:outline-none focus:ring-2 focus:ring-skyMantle/50"></textarea>
+              <label for="donorIntention" class="block text-xs font-medium text-slateNight/80 mb-1">Intención de oración <span class="text-roseEmaus">*</span></label>
+              <textarea id="donorIntention" rows="2" required placeholder="Ej: Por la salud de mi familia y los futuros caminantes" class="w-full rounded-xl border border-skyMantle/40 bg-cream px-4 py-2.5 text-sm text-night placeholder:text-slateNight/40 focus:outline-none focus:ring-2 focus:ring-skyMantle/50"></textarea>
             </div>
           </div>
 
@@ -436,7 +436,7 @@
 
       <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-skyDeep mb-1">Estampita Digital · Emaús X</p>
       <h3 id="modalTitle" class="font-serif text-2xl font-bold text-night mb-0.5">¡Gracias por encender tu luz!</h3>
-      <p id="modalDonorLine" class="text-sm font-semibold text-roseEmaus mb-3">Juan Pérez · CABA</p>
+      <p id="modalDonorLine" class="text-sm font-semibold text-roseEmaus mb-3">Juan Pérez</p>
 
       <div class="bg-skySoft/60 rounded-2xl p-4 border border-skyMantle/30 mb-3">
         <p id="modalRosesLine" class="text-xs font-bold uppercase tracking-wide text-skyDeep mb-1">4 Rosas encendidas ($ 20.000)</p>
@@ -657,6 +657,31 @@
         waLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
       }
 
+      // Valida que Nombre (o Anónimo), Celular e Intención estén completos
+      function validateRequiredFields() {
+        const isAnon = anonCheck.checked;
+        const nameOk = isAnon || donorName.value.trim().length > 0;
+        const phoneOk = donorPhone.value.trim().length > 0;
+        const intentionOk = donorIntention.value.trim().length > 0;
+
+        if (!nameOk) {
+          showToast('Por favor completá tu nombre (o marcá "Anónimo").');
+          donorName.focus();
+          return false;
+        }
+        if (!phoneOk) {
+          showToast('Por favor completá tu número de celular.');
+          donorPhone.focus();
+          return false;
+        }
+        if (!intentionOk) {
+          showToast('Por favor escribí tu intención de oración.');
+          donorIntention.focus();
+          return false;
+        }
+        return true;
+      }
+
       // Envía el registro a la planilla privada en segundo plano (sin bloquear al usuario)
       function saveToSheet() {
         const qty = getCurrentQty();
@@ -697,17 +722,23 @@
         el.addEventListener('input', () => {
           if (anonCheck.checked) {
             donorName.disabled = true;
+            donorName.required = false;
             donorName.classList.add('opacity-50');
           } else {
             donorName.disabled = false;
+            donorName.required = true;
             donorName.classList.remove('opacity-50');
           }
           updateFormCalculations();
         });
       });
 
-      // También guarda en la planilla cuando tocan el botón de WhatsApp
-      waLink.addEventListener('click', () => {
+      // Bloquea el botón de WhatsApp si falta completar algún campo
+      waLink.addEventListener('click', (e) => {
+        if (!validateRequiredFields()) {
+          e.preventDefault();
+          return;
+        }
         saveToSheet();
       });
 
@@ -726,6 +757,7 @@
 
       document.getElementById('roseForm').addEventListener('submit', (e) => {
         e.preventDefault();
+        if (!validateRequiredFields()) return;
         saveToSheet();
 
         const qty = getCurrentQty();
