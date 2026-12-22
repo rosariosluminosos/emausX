@@ -467,53 +467,14 @@
   <!-- Toast -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-night text-white text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full shadow-lg border border-gold/50"></div>
 
-  <script>
-    // =========================================================================
-    //  OPCIÓN A: LISTA MANUAL DE APORTES CONFIRMADOS (EDITAR AQUÍ)
-    // -------------------------------------------------------------------------
-    //  Cuando el tesorero confirme una transferencia por WhatsApp:
-    //  1. Copiá una línea de ejemplo.
-    //  2. Cambiá nombre, localidad, rosas (cantidad a $5.000 c/u) e intencion.
-    //  3. Guardá el archivo y volvé a subirlo a Netlify / GitHub Pages.
-    // =========================================================================
-    const aportesConfirmados = [
-      // Ejemplos iniciales (podés editarlos o borrarlos cuando cargues los reales):
-      { nombre: 'Patricio M.', localidad: 'San Nicolás', rosas: 4, intencion: 'Por todo el equipo de servidores y por el sí generoso de cada caminante.' },
-      { nombre: 'María Laura G.', localidad: 'CABA', rosas: 2, intencion: 'Por la salud de mi familia y para que muchos hermanos se animen a decirle sí a Jesús.' },
-      { nombre: 'Silvia R.', localidad: 'Magdalena', rosas: 4, intencion: 'En acción de gracias a María del Rosario por sostener nuestro hogar.' },
-      { nombre: 'Anónimo', localidad: 'Chacabuco', rosas: 1, intencion: 'Por el trabajo y la paz en las familias.' },
-      { nombre: 'Verónica T.', localidad: 'Zárate', rosas: 2, intencion: 'Por los jóvenes que necesitan reencontrarse con Cristo.' },
-      { nombre: 'Diego S.', localidad: 'Gral. Villegas', rosas: 5, intencion: 'Ofrezco estas rosas por mis viejos y por Emaús X.' },
-    ];
-    // ===================== FIN DE LA LISTA MANUAL ============================
-
+<script>
     (function () {
+      const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzVv1hMtwnTlQRS4OSDdE1KGJB64TWEZay3kBlVba9m-RaIwEcnzWiiR9clNKJlFcUZ/exec';
       const PRICE_PER_ROSE = 5000;
-      const GOAL_AMOUNT = 16000000;
       const ALIAS_REAL = 'emaus.x.mp';
       const WHATSAPP_NUMBER = '5491165971488';
 
-      // Calculamos totales y expandimos cuentas a partir de aportesConfirmados
-      let totalRoses = 0;
-      const cityCounts = {};
-      const beadData = [];
-
-      aportesConfirmados.forEach((aporte) => {
-        const cant = Math.max(1, parseInt(aporte.rosas, 10) || 1);
-        totalRoses += cant;
-        const loc = aporte.localidad || 'Otra';
-        cityCounts[loc] = (cityCounts[loc] || 0) + cant;
-
-        for (let i = 0; i < cant && beadData.length < 50; i++) {
-          beadData.push({
-            name: aporte.nombre || 'Anónimo',
-            city: loc,
-            intention: aporte.intencion || 'Ofrecida en silencio por Emaús X.'
-          });
-        }
-      });
-
-      let totalAmount = totalRoses * PRICE_PER_ROSE;
+      let beadData = [];
       let lastStatusText = '';
       let toastTimer = null;
 
@@ -529,7 +490,7 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
           toast.classList.add('hidden');
-        }, 2600);
+        }, 2800);
       }
 
       function copyText(text, onSuccess) {
@@ -557,37 +518,41 @@
         document.body.removeChild(ta);
       }
 
-      function renderProgress() {
-        const pct = Math.min(100, (totalAmount / GOAL_AMOUNT) * 100);
-        document.getElementById('statTotalAmount').textContent = formatARS(totalAmount);
-        document.getElementById('statRosesCount').textContent = totalRoses.toLocaleString('es-AR');
-        document.getElementById('statPercent').textContent = pct.toFixed(1).replace('.', ',') + '%';
-        document.getElementById('progressBar').style.width = Math.max(pct, totalAmount > 0 ? 2 : 0) + '%';
+      // Carga únicamente las filas "Confirmado" desde Google Sheets (sin teléfonos)
+      async function loadConfirmedFromSheet() {
+        try {
+          const res = await fetch(SHEET_URL);
+          const rows = await res.json();
+          beadData = [];
 
-        const badgesEl = document.getElementById('cityBadges');
-        badgesEl.innerHTML = '';
-        Object.entries(cityCounts)
-          .sort((a, b) => b[1] - a[1])
-          .forEach(([city, count]) => {
-            const badge = document.createElement('span');
-            badge.className = 'inline-flex items-center gap-1.5 bg-cream border border-skyMantle/30 text-night text-xs font-medium px-3 py-1.5 rounded-full';
-            badge.innerHTML = `<span>${city}</span><strong class="text-roseEmaus">${count}</strong>`;
-            badgesEl.appendChild(badge);
+          rows.forEach((aporte) => {
+            const cant = Math.max(1, parseInt(aporte.rosas, 10) || 1);
+            for (let i = 0; i < cant && beadData.length < 50; i++) {
+              beadData.push({
+                name: aporte.nombre || 'Anónimo',
+                intention: aporte.intencion || 'Ofrecida en silencio por Emaús X.'
+              });
+            }
           });
+        } catch (err) {
+          console.error('Error al cargar aportes:', err);
+        }
+        renderRosary();
       }
 
       function showBeadDetail(index, info, isLit) {
         const badge = document.getElementById('detailBadge');
+        const cityEl = document.getElementById('detailCity');
+        if (cityEl) cityEl.textContent = isLit ? 'Emaús X' : '¡Sumate!';
+
         if (isLit) {
           badge.textContent = `Cuenta #${index + 1} · Encendida`;
           badge.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-goldLight/80 text-night';
-          document.getElementById('detailCity').textContent = info.city;
           document.getElementById('detailName').textContent = info.name;
           document.getElementById('detailIntention').textContent = `“${info.intention}”`;
         } else {
           badge.textContent = `Cuenta #${index + 1} · Disponible`;
           badge.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-skySoft text-skyDeep';
-          document.getElementById('detailCity').textContent = '¡Sumate!';
           document.getElementById('detailName').textContent = 'Esperando tu luz';
           document.getElementById('detailIntention').textContent = 'Completá el formulario de abajo para encender esta cuenta con tu nombre y tu intención.';
         }
@@ -638,6 +603,8 @@
 
         if (litVisible > 0) {
           showBeadDetail(0, beadData[0], true);
+        } else {
+          showBeadDetail(0, null, false);
         }
       }
 
@@ -645,7 +612,7 @@
       const qtyInput = document.getElementById('qtyInput');
       const donorName = document.getElementById('donorName');
       const anonCheck = document.getElementById('anonCheck');
-      const donorCity = document.getElementById('donorCity');
+      const donorPhone = document.getElementById('donorPhone');
       const donorIntention = document.getElementById('donorIntention');
       const totalDisplay = document.getElementById('totalDisplay');
       const waLink = document.getElementById('waLink');
@@ -673,21 +640,40 @@
         });
 
         const displayName = anonCheck.checked ? 'Anónimo' : (donorName.value.trim() || 'Hermano/a');
-        const city = donorCity.value;
+        const phone = donorPhone.value.trim() || 'No especificado';
         const intention = donorIntention.value.trim() || 'Por todos los caminantes y servidores de Emaús X';
         const roseWord = qty === 1 ? 'rosa/cuenta' : 'rosas/cuentas';
 
         const waMessage =
           `¡Hola! Te envío el comprobante de mi aporte para *Rosarios Luminosos · Emaús X* 🌹✨\n\n` +
           `• *Nombre:* ${displayName}\n` +
+          `• *Celular:* ${phone}\n` +
           `• *Cantidad:* ${qty} ${roseWord}\n` +
           `• *Monto total:* ${formatARS(amount)}\n` +
-          `• *Localidad:* ${city}\n` +
           `• *Intención:* "${intention}"\n\n` +
           `Alias transferido: ${ALIAS_REAL}\n` +
           `¡Jesucristo ha resucitado!`;
 
         waLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+      }
+
+      // Envía el registro a la planilla privada en segundo plano (sin bloquear al usuario)
+      function saveToSheet() {
+        const qty = getCurrentQty();
+        const payload = {
+          nombre: anonCheck.checked ? 'Anónimo' : (donorName.value.trim() || 'Anónimo'),
+          celular: donorPhone.value.trim(),
+          rosas: qty,
+          monto: qty * PRICE_PER_ROSE,
+          intencion: donorIntention.value.trim() || 'Ofrecida en silencio por Emaús X.'
+        };
+
+        fetch(SHEET_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
       }
 
       document.querySelectorAll('.quick-qty').forEach(btn => {
@@ -707,7 +693,7 @@
         updateFormCalculations();
       });
 
-      [qtyInput, donorName, anonCheck, donorCity, donorIntention].forEach(el => {
+      [qtyInput, donorName, anonCheck, donorPhone, donorIntention].forEach(el => {
         el.addEventListener('input', () => {
           if (anonCheck.checked) {
             donorName.disabled = true;
@@ -720,6 +706,11 @@
         });
       });
 
+      // También guarda en la planilla cuando tocan el botón de WhatsApp
+      waLink.addEventListener('click', () => {
+        saveToSheet();
+      });
+
       // Copiar alias
       document.getElementById('btnCopyAlias').addEventListener('click', () => {
         copyText(ALIAS_REAL, () => {
@@ -730,19 +721,20 @@
         });
       });
 
-      // Modal Estampita Digital
+      // Modal Estampita Digital (solo muestra el nombre, nunca el celular)
       const modal = document.getElementById('estampitaModal');
 
       document.getElementById('roseForm').addEventListener('submit', (e) => {
         e.preventDefault();
+        saveToSheet();
+
         const qty = getCurrentQty();
         const amount = qty * PRICE_PER_ROSE;
         const displayName = anonCheck.checked ? 'Anónimo' : (donorName.value.trim() || 'Hermano/a de Emaús');
-        const city = donorCity.value;
         const intention = donorIntention.value.trim() || 'Por la salud de mi familia y los futuros caminantes de Emaús X.';
         const roseWord = qty === 1 ? 'rosa encendida' : 'rosas encendidas';
 
-        document.getElementById('modalDonorLine').textContent = `${displayName} · ${city}`;
+        document.getElementById('modalDonorLine').textContent = displayName;
         document.getElementById('modalRosesLine').textContent = `${qty} ${roseWord} (${formatARS(amount)})`;
         document.getElementById('modalIntentionText').textContent = `“${intention}”`;
 
@@ -781,6 +773,7 @@
 
       // Inicialización
       renderRosary();
+      loadConfirmedFromSheet();
       updateFormCalculations();
     })();
   </script>
