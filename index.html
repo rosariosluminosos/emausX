@@ -802,7 +802,7 @@
         const roseWord = qty === 1 ? 'rosa encendida' : 'rosas encendidas';
 
         document.getElementById('modalDonorLine').textContent = displayName;
-        document.getElementById('modalRosesLine').textContent = `${qty} ${roseWord} (${formatARS(amount)})`;
+        document.getElementById('modalRosesLine').textContent = `${qty} ${roseWord}`;
         document.getElementById('modalIntentionText').textContent = `“${intention}”`;
 
         modal.classList.remove('hidden');
