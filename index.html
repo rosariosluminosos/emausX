@@ -824,21 +824,50 @@
         if (e.target === modal) closeModal();
       });
 
-      // Descargar Estampita como imagen PNG
+      // Descargar Estampita como imagen PNG (quitando el fondo blanco automáticamente)
       document.getElementById('btnDownloadStamp').addEventListener('click', async () => {
         const label = document.getElementById('downloadStampLabel');
         const captureEl = document.getElementById('estampitaCapture');
+        const stampImg = captureEl.querySelector('img');
         if (typeof html2canvas === 'undefined') {
           showToast('No se pudo cargar el generador de imagen.');
           return;
         }
         try {
           label.textContent = 'Generando imagen...';
+
+          // Guardamos el src original y convertimos el blanco a transparente
+          const originalSrc = stampImg.src;
+          const tempCanvas = document.createElement('canvas');
+          const tempCtx = tempCanvas.getContext('2d');
+          tempCanvas.width = stampImg.naturalWidth || stampImg.width;
+          tempCanvas.height = stampImg.naturalHeight || stampImg.height;
+          tempCtx.drawImage(stampImg, 0, 0);
+
+          const imgData = tempCtx.getImageData(0, 0, tempCanvas.width, tempCanvas.height);
+          const pixels = imgData.data;
+          for (let i = 0; i < pixels.length; i += 4) {
+            const r = pixels[i];
+            const g = pixels[i + 1];
+            const b = pixels[i + 2];
+            // Si el píxel es blanco o casi blanco, lo hace transparente
+            if (r > 240 && g > 240 && b > 240) {
+              pixels[i + 3] = 0;
+            }
+          }
+          tempCtx.putImageData(imgData, 0, 0);
+          stampImg.src = tempCanvas.toDataURL('image/png');
+
+          // Ahora sacamos la captura con html2canvas
           const canvas = await html2canvas(captureEl, {
             scale: 2,
             backgroundColor: '#FFFFFF',
             useCORS: true
           });
+
+          // Restauramos la imagen original en pantalla
+          stampImg.src = originalSrc;
+
           const link = document.createElement('a');
           link.download = 'estampita-emaus-x.png';
           link.href = canvas.toDataURL('image/png');
