@@ -6,6 +6,8 @@
   <title>Rosarios Luminosos · Rosas para Emaús X</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Librería para descargar la Estampita como imagen PNG -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -416,51 +418,52 @@
 
   <!-- 5. MODAL DE ESTAMPITA DIGITAL PERSONALIZADA -->
   <div id="estampitaModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-night/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="relative w-full max-w-md estampita-card rounded-3xl shadow-2xl border-2 border-gold/70 p-6 sm:p-7 text-center max-h-[95vh] overflow-y-auto">
-      <button type="button" id="closeModalBtn" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white hover:bg-skySoft text-night flex items-center justify-center shadow-sm transition" aria-label="Cerrar estampita">
+    <div class="relative w-full max-w-md max-h-[95vh] overflow-y-auto rounded-3xl shadow-2xl">
+      <!-- Botón cerrar (fuera del área que se descarga como imagen) -->
+      <button type="button" id="closeModalBtn" class="absolute top-3.5 right-3.5 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-skySoft text-night flex items-center justify-center shadow-sm transition" aria-label="Cerrar estampita">
         ✕
       </button>
 
-      <!-- Cabecera visual con Virgen y Cruz con Rosa -->
-      <div class="flex items-center justify-center gap-3 mb-3">
-        <img
-          src="image_2576c8.jpg"
-          alt="Virgen María del Rosario de San Nicolás"
-          onerror="this.src='https://placehold.co/120x150/EBF4FA/2C5E8A?text=Maria'"
-          class="w-20 h-24 object-cover rounded-2xl border-2 border-gold/50 shadow-sm"
-        >
-        <img
-          src="image_b12eae.png"
-          alt="Cruz de Emaús con rosa roja"
-          onerror="this.src='https://placehold.co/100x120/FFFFFF/C62828?text=Emaus'"
-          class="w-24 h-28 object-contain bg-white rounded-2xl p-1 border-2 border-roseEmaus/30 shadow-sm"
-        >
-      </div>
+      <!-- ÁREA QUE SE CONVIERTE EN IMAGEN DESCARGABLE -->
+      <div id="estampitaCapture" class="estampita-card rounded-t-3xl border-2 border-b-0 border-gold/70 px-6 pt-8 pb-6 text-center">
+        <!-- Solo Cruz y Rosa, grande y sin recuadros ni bordes blancos -->
+        <div class="flex justify-center mb-3">
+          <img
+            src="image_b12eae.png"
+            alt="Cruz de Emaús con rosa roja"
+            crossorigin="anonymous"
+            onerror="this.src='https://placehold.co/180x220/FFFFFF/C62828?text=Emaus'"
+            class="w-40 h-44 sm:w-44 sm:h-48 object-contain"
+          >
+        </div>
 
-      <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-skyDeep mb-1">Estampita Digital · Emaús X</p>
-      <h3 id="modalTitle" class="font-serif text-2xl font-bold text-night mb-0.5">¡Gracias por encender tu luz!</h3>
-      <p id="modalDonorLine" class="text-sm font-semibold text-roseEmaus mb-3">Juan Pérez</p>
+        <h3 class="font-serif text-4xl sm:text-5xl font-bold text-night tracking-wide leading-none mb-2">EMAÚS X</h3>
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-skyDeep mb-3">Rosarios Luminosos · Estampita Digital</p>
 
-      <div class="bg-skySoft/60 rounded-2xl p-4 border border-skyMantle/30 mb-3">
-        <p id="modalRosesLine" class="text-xs font-bold uppercase tracking-wide text-skyDeep mb-1">4 Rosas encendidas ($ 20.000)</p>
-        <p id="modalIntentionText" class="text-sm italic text-night leading-relaxed">
-          “Por la salud de mi familia y los futuros caminantes.”
+        <p id="modalTitle" class="font-serif text-xl font-semibold text-night mb-1">¡Gracias por encender tu luz!</p>
+        <p id="modalDonorLine" class="text-base font-bold text-roseEmaus mb-4">Juan Pérez</p>
+
+        <div class="bg-skySoft/65 rounded-2xl p-4 border border-skyMantle/30 mb-4">
+          <p id="modalRosesLine" class="text-xs font-bold uppercase tracking-wide text-skyDeep mb-1">4 Rosas encendidas ($ 20.000)</p>
+          <p id="modalIntentionText" class="text-sm italic text-night leading-relaxed">
+            “Por la salud de mi familia y los futuros caminantes.”
+          </p>
+        </div>
+
+        <p class="font-serif italic text-sm text-night/90">
+          “Cada Avemaría es una rosa que le entregamos a nuestra Madre”
         </p>
       </div>
 
-      <p class="font-serif italic text-sm text-night/90 mb-4">
-        “Cada Avemaría es una rosa que le entregamos a nuestra Madre — Emaús X”
-      </p>
-
-      <p class="text-[11px] text-slateNight/60 mb-3">
-        Podés sacarle captura de pantalla a esta estampita para compartirla en tu estado de WhatsApp.
-      </p>
-
-      <div class="flex flex-col gap-2">
-        <button type="button" id="btnCopyStatus" class="w-full inline-flex items-center justify-center gap-2 bg-night hover:bg-skyDeep text-white text-sm font-semibold py-2.5 px-4 rounded-full transition">
-          <span id="copyStatusLabel">Copiar texto para Estado de WhatsApp</span>
+      <!-- Botones de acción (fuera del área que se descarga) -->
+      <div class="estampita-card rounded-b-3xl border-2 border-t-0 border-gold/70 px-6 pb-6 pt-2 flex flex-col gap-2.5 text-center">
+        <button type="button" id="btnDownloadStamp" class="w-full inline-flex items-center justify-center gap-2 bg-night hover:bg-skyDeep text-white text-sm font-semibold py-3 px-4 rounded-full shadow-sm transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+          </svg>
+          <span id="downloadStampLabel">Descargar estampita (imagen)</span>
         </button>
-        <button type="button" id="btnCloseFooter" class="w-full bg-white hover:bg-skySoft text-night border border-skyMantle/40 text-sm font-medium py-2 px-4 rounded-full transition">
+        <button type="button" id="btnCloseFooter" class="w-full bg-white hover:bg-skySoft text-night border border-skyMantle/40 text-sm font-medium py-2.5 px-4 rounded-full transition">
           Cerrar y volver al Rosario
         </button>
       </div>
@@ -479,7 +482,6 @@
 
       let beadData = [];
       let currentRosaryIndex = 0;
-      let lastStatusText = '';
       let toastTimer = null;
 
       function formatARS(value) {
@@ -803,11 +805,6 @@
         document.getElementById('modalRosesLine').textContent = `${qty} ${roseWord} (${formatARS(amount)})`;
         document.getElementById('modalIntentionText').textContent = `“${intention}”`;
 
-        lastStatusText =
-          `Ya encendí ${qty} ${qty === 1 ? 'rosa' : 'rosas'} en el Rosario Luminoso de *Emaús X* 🌹✨\n` +
-          `Bajo el manto de María del Rosario de San Nicolás.\n` +
-          `"Cada Avemaría es una rosa que le entregamos a nuestra Madre."`;
-
         modal.classList.remove('hidden');
         modal.classList.add('flex');
       });
@@ -827,13 +824,31 @@
         if (e.target === modal) closeModal();
       });
 
-      document.getElementById('btnCopyStatus').addEventListener('click', () => {
-        copyText(lastStatusText, () => {
-          const label = document.getElementById('copyStatusLabel');
-          label.textContent = '¡Texto copiado!';
-          showToast('Texto copiado para tu estado de WhatsApp');
-          setTimeout(() => { label.textContent = 'Copiar texto para Estado de WhatsApp'; }, 2400);
-        });
+      // Descargar Estampita como imagen PNG
+      document.getElementById('btnDownloadStamp').addEventListener('click', async () => {
+        const label = document.getElementById('downloadStampLabel');
+        const captureEl = document.getElementById('estampitaCapture');
+        if (typeof html2canvas === 'undefined') {
+          showToast('No se pudo cargar el generador de imagen.');
+          return;
+        }
+        try {
+          label.textContent = 'Generando imagen...';
+          const canvas = await html2canvas(captureEl, {
+            scale: 2,
+            backgroundColor: '#FFFFFF',
+            useCORS: true
+          });
+          const link = document.createElement('a');
+          link.download = 'estampita-emaus-x.png';
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          showToast('¡Estampita descargada!');
+        } catch (err) {
+          showToast('No se pudo descargar. Podés sacar captura de pantalla.');
+        } finally {
+          label.textContent = 'Descargar estampita (imagen)';
+        }
       });
 
       // Inicialización
